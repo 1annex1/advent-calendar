@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>advent-calendar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Навигация -->
+  <nav class="navbar">
+    <a href="#home">Главная</a>
+    <a href="#university">Университет</a>
+    <a href="#abiturient">Абитуриент</a>
+    <a href="#graduate">Выпускник</a>
+  </nav>
+
+  <!-- Декор (опционально) -->
+  <div class="corner-ornament" aria-hidden="true"></div>
+
+  <!-- Заголовок -->
+  <header class="hero" id="home">
+    <h1>С Новым Годом! </h1>
+    <p>Добро пожаловать на праздничный адвент-календарь университета!</p>
+  </header>
+
+  <!-- 4 окошка -->
+  <main class="cards">
+    <div class="card" id="card-home">
+      <div class="card-inner">
+        <div class="card-front">
+          
+        </div>
+        <div class="card-back">
+          <p>Факультет экономики и управления</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="card-university">
+      <div class="card-inner">
+        <div class="card-front">
+          
+        </div>
+        <div class="card-back">
+          <p>Факультет Психологии</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="card-abiturient">
+      <div class="card-inner">
+        <div class="card-front">
+        
+        </div>
+        <div class="card-back">
+          <p>Юридический факультет</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="card-graduate">
+      <div class="card-inner">
+        <div class="card-front">
+        
+        </div>
+        <div class="card-back">
+          <p>Факультет математики и информатики</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Снег -->
+  <canvas id="snow"></canvas>
+  <script src="snow.js"></script>
+</body>
+</html>

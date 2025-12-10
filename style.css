@@ -1,0 +1,264 @@
+/* Базовые стили и фон */
+:root {
+  --bg-dark-1: #0b0f1a;
+  --bg-dark-2: #162036;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-strong: rgba(255, 255, 255, 0.14);
+  --text: #eef3ff;
+  --accent: #ff4444;
+  --accent-2: #3fd1ff;
+  --border: rgba(255,255,255,0.22);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background:
+    url('img/pattern-snow.png') repeat,
+    radial-gradient(1200px 800px at 20% 20%, #18223a 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg-dark-1) 0%, var(--bg-dark-2) 100%);
+  background-size: 180px, auto, auto;
+}
+
+/* Навигация */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+  padding: 16px 20px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.35));
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.navbar a:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-1px);
+}
+
+/* Декор в углу (опционально) */
+.corner-ornament {
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  width: 120px;
+  height: 120px;
+  background: url('img/ornament.png') no-repeat center / contain;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Хедер */
+.hero {
+  text-align: center;
+  padding: 64px 20px 28px;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: 44px;
+  text-shadow: 0 6px 18px rgba(0,0,0,0.55);
+}
+
+.hero p {
+  margin: 0;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* Сетка 4 окошек */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto 60px;
+}
+
+@media (max-width: 1024px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Карточка-дверца */
+.card {
+  perspective: 1000px;
+  height: 180px;
+  position: relative;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s ease;
+  transform-style: preserve-3d;
+}
+
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  color: var(--text);
+  text-align: center;
+
+  /* 🎄 Новогодняя обводка */
+  border: 3px solid #d88c3f; /* ярко-оранжевая рамка */
+  box-shadow: inset 0 0 12px rgba(255, 170, 80, 0.4), 
+              0 0 12px rgba(255, 170, 80, 0.4); /* внутреннее и внешнее свечение */
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+}
+
+.card-front h3 {
+  font-size: 28px;
+  margin: 0;
+  font-weight: bold;
+  color: #fff8dc;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  font-size: 16px;
+  padding: 20px;
+}
+
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#card-home .card-front {
+  background: url('20.png') no-repeat center center;
+  background-size: cover;
+}
+
+#card-university .card-front {
+  background: url('21.png') no-repeat center center;
+  background-size: cover;
+}
+
+#card-abiturient .card-front {
+  background: url('22.png') no-repeat center center;
+  background-size: cover;
+}
+
+#card-graduate .card-front {
+  background: url('23.png') no-repeat center center;
+  background-size: cover;
+}
+
+/* Чтобы текст был читаем поверх фона */
+.card-front h3 {
+  position: relative;
+  z-index: 1;
+  font-size: 32px;
+  font-weight: bold;
+  color: #fff8dc;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+}
+/* Сдвигаем карточки чуть ниже */
+.cards {
+  margin-top: 40px; /* отступ от заголовка */
+}
+
+/* Эффект свечения вниз и мягкой тени */
+.card {
+  perspective: 1000px;
+  height: 180px;
+  position: relative;
+  margin-top: 20px; /* дополнительный отступ вниз */
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s ease;
+  transform-style: preserve-3d;
+}
+
+/* Эффект свечения и тени вниз */
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  color: var(--text);
+  text-align: center;
+
+  border: 3px solid #d88c3f;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  box-shadow:
+    0 12px 24px rgba(255, 170, 80, 0.25), /* мягкое свечение вниз */
+    0 6px 12px rgba(0, 0, 0, 0.3);        /* тень вниз */
+}
+
+/* При наведении — усиление свечения */
+.card-front, .card-back {
+  box-shadow:
+    inset 0 0 14px rgba(255, 170, 80, 0.5),   /* внутреннее свечение */
+    0 24px 60px rgba(255, 170, 80, 0.45),     /* мощное свечение вниз */
+    0 12px 24px rgba(0, 0, 0, 0.4);           /* тень вниз */
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover .card-front,
+.card:hover .card-back {
+  box-shadow:
+    inset 0 0 18px rgba(255, 170, 80, 0.6),
+    0 28px 70px rgba(255, 170, 80, 0.55),
+    0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
